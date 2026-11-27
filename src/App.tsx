@@ -43,7 +43,7 @@ function AnimatedRoutes() {
       <footer className="border-t-2 border-[#1E1B2E]/15 bg-[#FFFBF2] py-5 px-4 sm:px-6 text-xs text-[#1E1B2E]/70">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 pr-0 sm:pr-44">
           <div className="flex flex-wrap items-center justify-center gap-2">
-            <span className="font-bold text-[#1E1B2E]">THE UNOFFICIAL BESTIE WEBSITE™</span>
+            <span className="font-bold text-[#1E1B2E]">Happy Birthday, Ayushi 💖</span>
             <span aria-hidden="true">·</span>
             <span>Built for {bestieName}</span>
             <span aria-hidden="true">·</span>

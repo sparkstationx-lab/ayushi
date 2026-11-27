@@ -29,7 +29,7 @@ export function Navbar() {
           onClick={() => handleNav('/')}
           className="font-display font-extrabold text-sm sm:text-base tracking-tight text-[#1E1B2E] whitespace-nowrap shrink-0 cursor-pointer hover:text-[#FF5C97] transition-colors focus-visible:outline-2 focus-visible:outline-[#1E1B2E] rounded"
         >
-          THE UNOFFICIAL BESTIE WEBSITE™
+          Happy Birthday, Ayushi 💖
         </button>
 
         {/* Zone 2: 2 clean single-line text nav links */}

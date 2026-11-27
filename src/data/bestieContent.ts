@@ -4,7 +4,7 @@
 // Visitors can also personalize the bestie's name & polaroids live in the app!
 // ============================================================================
 
-export const DEFAULT_BESTIE_NAME = 'Bestie';
+export const DEFAULT_BESTIE_NAME = 'Ayushi';
 
 export interface QuizOption {
   id: string;

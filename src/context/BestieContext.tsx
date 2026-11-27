@@ -9,7 +9,7 @@ import {
   SurpriseNote,
 } from '../data/bestieContent';
 import { soundFx } from '../utils/soundFx';
-import { triggerMicroConfetti } from '../utils/confettiFx';
+import { triggerMicroConfetti, triggerSideCornerPartyBomber } from '../utils/confettiFx';
 
 export interface FloatingReaction {
   id: number;
@@ -66,6 +66,13 @@ export function BestieProvider({ children }: { children: React.ReactNode }) {
   const [flippedCardIds, setFlippedCardIds] = useState<string[]>([]);
   const [roastsSurvived, setRoastsSurvived] = useState<number>(0);
   const [quizVerified, setQuizVerified] = useState<boolean>(false);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      triggerSideCornerPartyBomber();
+    }, 2000);
+    return () => clearInterval(timer);
+  }, []);
 
   const [exhibits, setExhibits] = useState<PolaroidExhibit[]>(() => {
     if (typeof window !== 'undefined') {

@@ -44,3 +44,26 @@ export function triggerCelebrationConfetti(): void {
     });
   }, 220);
 }
+
+export function triggerSideCornerPartyBomber(): void {
+  // Left corner burst
+  confetti({
+    particleCount: 35,
+    angle: 55,
+    spread: 60,
+    origin: { x: 0, y: 0.85 },
+    colors: PASTEL_COLORS,
+    disableForReducedMotion: true,
+    scalar: 1,
+  });
+  // Right corner burst
+  confetti({
+    particleCount: 35,
+    angle: 125,
+    spread: 60,
+    origin: { x: 1, y: 0.85 },
+    colors: PASTEL_COLORS,
+    disableForReducedMotion: true,
+    scalar: 1,
+  });
+}
