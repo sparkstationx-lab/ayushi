@@ -279,17 +279,25 @@ export function BestieVerificationPage() {
 
               <div className="space-y-4 text-[#1E1B2E] font-medium leading-relaxed text-base sm:text-lg">
                 <p className="font-display font-extrabold text-2xl text-[#1E1B2E]">
-                  Dear Ayushi,
+                  Happy Birthday, Ayushi ❤️
                 </p>
                 <p>
-                  Congratulations on officially passing the Bestie Verification test! Whether we are getting gravy momos at Momos Mafia, sipping our favorite Diet Cokes, strategically deciding which GMT Lab class to bunk, or yapping about absolutely nothing for 3 hours straight—every single moment with you is pure chaos and joy.
+                  I honestly hope life is always kind to you and gives you a million reasons to smile. You deserve the kind of happiness that stays, the kind of people who genuinely care about you, and the kind of love that makes you feel safe and appreciated.
                 </p>
                 <p>
-                  Thank you for being the most incredible, funny, and supportive best friend anyone could ask for. Never change your iconic energy!
+                  I&apos;m really glad our paths crossed. You have slowly become someone whose presence means a lot to me, someone I enjoy talking to even when there&apos;s nothing particular to talk about. Somehow, even the most ordinary conversations with you feel special, and I think that&apos;s a beautiful thing.
+                </p>
+                <p>
+                  I hope this year brings you closer to everything you&apos;ve ever wished for. I hope you experience beautiful moments, achieve everything you&apos;re working towards, and never have to doubt how wonderful you are.
+                </p>
+                <p>
+                  And selfishly, I hope I get to be a part of many more of your birthdays, your happiness, your random stories, and all those little moments that make life memorable.
+                </p>
+                <p>
+                  Keep smiling, keep being yourself, and always remember that you deserve nothing but the best.
                 </p>
                 <p className="pt-2 font-display font-bold text-[#FF5C97]">
-                  With endless love &amp; inside jokes,<br />
-                  Your Bestie 💖
+                  Happy Birthday once again, Ayushi. I&apos;m really happy you exist. ❤️
                 </p>
               </div>
             </motion.div>
