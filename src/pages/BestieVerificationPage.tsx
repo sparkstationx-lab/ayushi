@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowRight, CheckCircle2, RotateCcw, ShieldAlert, ShieldCheck, Sparkles } from 'lucide-react';
+import { ArrowRight, CheckCircle2, MailOpen, RotateCcw, ShieldAlert, ShieldCheck, Sparkles } from 'lucide-react';
 import { VERIFICATION_QUESTIONS, QuizOption } from '../data/bestieContent';
 import { useBestie } from '../context/BestieContext';
 import { soundFx } from '../utils/soundFx';
@@ -18,6 +18,7 @@ export function BestieVerificationPage() {
     text: string;
   } | null>(null);
   const [completed, setCompleted] = useState(false);
+  const [isOpenPostcard, setIsOpenPostcard] = useState(false);
 
   const currentQ = VERIFICATION_QUESTIONS[currentIdx];
   const progressPercent = completed
@@ -64,6 +65,14 @@ export function BestieVerificationPage() {
     setWrongAttempts(0);
     setReactionBox(null);
     setCompleted(false);
+    setIsOpenPostcard(false);
+  };
+
+  const handleOpenPostcard = (e: React.MouseEvent<HTMLButtonElement>) => {
+    soundFx.playFanfare();
+    triggerCelebrationConfetti();
+    setIsOpenPostcard(true);
+    spawnFloatingEmoji('💌', e.clientX, e.clientY);
   };
 
   return (
@@ -193,45 +202,99 @@ export function BestieVerificationPage() {
               )}
             </AnimatePresence>
           </motion.div>
-        ) : (
+        ) : !isOpenPostcard ? (
+          /* Postcard Closed View */
           <motion.div
-            key="final-certificate"
-            initial={{ opacity: 0, scale: 0.9, rotate: -1.5 }}
+            key="postcard-closed"
+            initial={{ opacity: 0, scale: 0.9, rotate: -2 }}
             animate={{ opacity: 1, scale: 1, rotate: 0 }}
             transition={{ type: 'spring', stiffness: 300, damping: 24 }}
-            className="bg-[#FFF099] scrap-card rounded-3xl p-7 sm:p-10 text-center"
+            className="bg-[#FFD6E8] scrap-card rounded-3xl p-8 sm:p-12 text-center relative overflow-hidden"
           >
-            <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-white border-2 border-[#1E1B2E] mb-4">
+            <div className="absolute top-6 right-8 w-20 h-24 bg-white border-2 border-[#1E1B2E] rotate-6 p-2 flex flex-col items-center justify-center shadow-sm">
+              <span className="text-2xl">💌</span>
+              <span className="text-[10px] font-mono-code font-bold mt-1">SPECIAL</span>
+              <span className="text-[10px] font-mono-code font-bold">DELIVERY</span>
+            </div>
+
+            <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-[#FFF099] border-2 border-[#1E1B2E] mb-4">
               <ShieldCheck className="w-8 h-8 text-[#FF5C97]" />
             </div>
 
             <p className="font-mono-code text-xs font-bold text-[#1E1B2E]/75 mb-2">
-              OFFICIAL CLEARANCE GRANTED
+              QUIZ COMPLETED · CLEARANCE GRANTED
             </p>
             <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#1E1B2E] mb-3">
-              {bestieName} is 100% Certified Bestie™
+              You Have a Special Postcard from Ayushi&apos;s Bestie Portal!
             </h2>
-            <p className="text-base text-[#1E1B2E]/85 max-w-xl mx-auto mb-6">
-              {wrongAttempts === 0
-                ? 'Zero wrong answers?! Scarily accurate. Either you know our lore by heart or you are reading my mind.'
-                : `You triggered ${wrongAttempts} suspicious ${
-                    wrongAttempts === 1 ? 'answer' : 'answers'
-                  } along the way, but your chaotic energy still passed background screening.`}
+            <p className="text-base text-[#1E1B2E]/85 max-w-lg mx-auto mb-8">
+              Congratulations on passing the verification test with flying colors. A sealed postcard is waiting to be opened.
             </p>
 
-            <div className="bg-[#FFFBF2] border-2 border-[#1E1B2E] rounded-2xl p-5 max-w-lg mx-auto mb-7 text-left text-sm space-y-1.5">
-              <p>
-                <strong>Clearance Level:</strong> Unlimited Iced Coffee &amp; 2 AM Gossip
-              </p>
-              <p>
-                <strong>Wrong Answers Survived:</strong>{' '}
-                <span className="font-mono-code tabular-nums">{wrongAttempts}</span>
-              </p>
-              <p>
-                <strong>Legal Disclaimer:</strong> Bestie status cannot be revoked due to terrible parking or forgetting Tupperware.
-              </p>
+            <div className="flex flex-wrap items-center justify-center gap-4">
+              <motion.button
+                type="button"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={handleOpenPostcard}
+                className="px-8 py-4 rounded-2xl bg-[#FF5C97] text-white font-display font-extrabold text-lg scrap-btn cursor-pointer inline-flex items-center gap-2"
+              >
+                <MailOpen className="w-5 h-5" />
+                <span>Open Postcard</span>
+              </motion.button>
+              <button
+                type="button"
+                onClick={handleRestart}
+                className="px-5 py-4 rounded-2xl bg-white text-[#1E1B2E] font-bold text-sm scrap-btn cursor-pointer inline-flex items-center gap-2"
+              >
+                <RotateCcw className="w-4 h-4" />
+                <span>Retake Quiz</span>
+              </button>
             </div>
+          </motion.div>
+        ) : (
+          /* Postcard Open & Letter Popping Up View */
+          <motion.div
+            key="postcard-open-letter"
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ type: 'spring', stiffness: 280, damping: 24 }}
+            className="space-y-6"
+          >
+            <motion.div
+              initial={{ y: 40, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ type: 'spring', stiffness: 320, damping: 22 }}
+              className="bg-[#FFFBF2] scrap-card rounded-3xl p-7 sm:p-10 relative overflow-hidden border-4 border-[#FF5C97]"
+            >
+              <div className="flex items-center justify-between mb-4 pb-3 border-b-2 border-dashed border-[#1E1B2E]/20">
+                <div className="flex items-center gap-2">
+                  <span className="w-3 h-3 rounded-full bg-[#FF5C97] inline-block" />
+                  <span className="font-mono-code text-xs font-bold text-[#1E1B2E]/70">
+                    AIRMAIL · FROM YOUR FAVORITE BESTIE
+                  </span>
+                </div>
+                <span className="text-2xl">✨</span>
+              </div>
 
+              <div className="space-y-4 text-[#1E1B2E] font-medium leading-relaxed text-base sm:text-lg">
+                <p className="font-display font-extrabold text-2xl text-[#1E1B2E]">
+                  Dear Ayushi,
+                </p>
+                <p>
+                  Congratulations on officially passing the Bestie Verification test! Whether we are getting gravy momos at Momos Mafia, sipping our favorite Diet Cokes, strategically deciding which GMT Lab class to bunk, or yapping about absolutely nothing for 3 hours straight—every single moment with you is pure chaos and joy.
+                </p>
+                <p>
+                  Thank you for being the most incredible, funny, and supportive best friend anyone could ask for. Never change your iconic energy!
+                </p>
+                <p className="pt-2 font-display font-bold text-[#FF5C97]">
+                  With endless love &amp; inside jokes,<br />
+                  Your Bestie 💖
+                </p>
+              </div>
+            </motion.div>
+
+            {/* Bottom Actions */}
             <div className="flex flex-wrap items-center justify-center gap-3">
               <button
                 type="button"
