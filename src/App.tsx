@@ -9,6 +9,7 @@ import { BestieProvider, TOTAL_EASTER_EGGS, useBestie } from './context/BestieCo
 import { Navbar } from './components/Navbar';
 import { TransitionOverlay } from './components/TransitionOverlay';
 import { FloatingDoodles } from './components/FloatingDoodles';
+import { FloatingLoveEmojis } from './components/FloatingLoveEmojis';
 import { UtilityDock } from './components/UtilityDock';
 import { Modals } from './components/Modals';
 import { CursorSparkle } from './components/CursorSparkle';
@@ -21,15 +22,16 @@ function AnimatedRoutes() {
   const { discoveredEggs, bestieName, navigateWithTransition } = useBestie();
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col relative">
       <Navbar />
+      <FloatingLoveEmojis />
       <FloatingDoodles />
       <CursorSparkle />
       <TransitionOverlay />
       <Modals />
       <UtilityDock />
 
-      <main className="flex-1">
+      <main className="flex-1 relative z-20">
         <AnimatePresence mode="wait">
           <Routes location={location} key={location.pathname}>
             <Route path="/" element={<WelcomePage />} />
@@ -40,7 +42,7 @@ function AnimatedRoutes() {
         </AnimatePresence>
       </main>
 
-      <footer className="border-t-2 border-[#1E1B2E]/15 bg-[#FFFBF2] py-5 px-4 sm:px-6 text-xs text-[#1E1B2E]/70">
+      <footer className="border-t-2 border-[#1E1B2E]/15 bg-[#FFFBF2] py-5 px-4 sm:px-6 text-xs text-[#1E1B2E]/70 relative z-20">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 pr-0 sm:pr-44">
           <div className="flex flex-wrap items-center justify-center gap-2">
             <span className="font-bold text-[#1E1B2E]">Happy Birthday, Ayushi 💖</span>
@@ -60,6 +62,7 @@ function AnimatedRoutes() {
               Start Over
             </button>
             <button
+              key="note-btn"
               type="button"
               onClick={() => navigateWithTransition('/secret')}
               className="hover:text-[#1E1B2E] underline underline-offset-2 cursor-pointer"
